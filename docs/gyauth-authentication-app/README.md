@@ -1,6 +1,6 @@
-# GYAuth Authentication App — Documentation Hub
+﻿# GYAuth Authentication App — Documentation Hub
 
-**Product:** GYAuth Authentication App · **Brand:** GYAuth Pulse · **Version:** `1.0.0-demo.1`  
+**Product:** GYAuth Authentication App · **Brand:** GYAuth Pulse · **Version:** `1.0.0-demo.2`  
 **Status:** local-only interactive Demo with a debug-signed Android APK; **not production-ready**.
 
 This public repository is the official download and documentation home for the GYAuth Authentication App. The GYAuth website source, PHP dependencies and operational documentation are private and are not part of this repository.
@@ -31,10 +31,10 @@ npm run preview        # http://127.0.0.1:4174
 
 **A debug-signed Demo APK is available in this repository:**
 
-`mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk`  
-SHA-256: `818af20e8fc29d4aa302fe000154029a879d7d76ed14f3fce45e578db6fbc3b4`
+`mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk`  
+SHA-256: `78a1ea1f7363d832498ecdc0cb772cb993243a7d745c06af6dfe9f85c41d0025`
 
-It installs as **GYAuth Pulse Demo** (`com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.1`), is v2-signed with the Android Debug certificate, has no INTERNET permission, and packages only the local demo. It is **not a production-signed release**, and no physical-device/emulator install test was possible. Details: [APK-BUILD-AND-VERIFICATION.md](APK-BUILD-AND-VERIFICATION.md).
+It installs as **GYAuth Pulse Demo** (`com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.2`), is v2-signed with the Android Debug certificate, has no INTERNET permission, and packages only the local demo. It is **not a production-signed release**, and no physical-device/emulator install test was possible. Details: [APK-BUILD-AND-VERIFICATION.md](APK-BUILD-AND-VERIFICATION.md).
 
 ## Status boundary
 

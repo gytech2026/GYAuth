@@ -10,7 +10,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android%20first-0a6eae" />
   <img alt="Stack" src="https://img.shields.io/badge/React%2019-TypeScript%20%C2%B7%20Vite%208-168bcb" />
   <img alt="Wrapper" src="https://img.shields.io/badge/Capacitor-9.2.1-38bdf8" />
-  <img alt="Tests" src="https://img.shields.io/badge/automated%20tests-51%20passing-127a57" />
+  <img alt="Tests" src="https://img.shields.io/badge/automated%20tests-60%20passing-127a57" />
 </p>
 
 <p align="center">
@@ -32,17 +32,17 @@ GYAuth Pulse is the official companion app concept for GYAuth accounts: calm, pr
 
 ## 📱 Download & install
 
-**Built artifact:** [`GYAuth-Pulse-1.0.0-demo.1-debug.apk`](mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk) — 8.73 MB · debug-signed · Android 8.0+ (minSdk 26, targetSdk 37) · **no INTERNET permission**
+**Built artifact:** [`GYAuth-Pulse-1.0.0-demo.2-debug.apk`](mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk) — 8.74 MB · debug-signed · Android 8.0+ (minSdk 26, targetSdk 37) · **no INTERNET permission**
 
 ```bash
 # Optional checksum verification
-sha256sum -c GYAuth-Pulse-1.0.0-demo.1-debug.apk.sha256
+sha256sum -c GYAuth-Pulse-1.0.0-demo.2-debug.apk.sha256
 
 # Install on an Android device with USB debugging enabled
-adb install -r GYAuth-Pulse-1.0.0-demo.1-debug.apk
+adb install -r GYAuth-Pulse-1.0.0-demo.2-debug.apk
 ```
 
-- SHA-256: `818af20e8fc29d4aa302fe000154029a879d7d76ed14f3fce45e578db6fbc3b4`
+- SHA-256: `78a1ea1f7363d832498ecdc0cb772cb993243a7d745c06af6dfe9f85c41d0025`
 - Package: `com.gytech.gyauth.pulse.demo` · Label: **GYAuth Pulse Demo**
 - Build verification: `aapt2 dump badging` + `apksigner verify` passed. No physical-device/emulator install test was available — see [APK Build & Verification](docs/gyauth-authentication-app/APK-BUILD-AND-VERIFICATION.md).
 
@@ -79,8 +79,12 @@ The production build is offline-capable after one load: a service worker caches 
 </table>
 
 <details>
-<summary><strong>More captures — onboarding, add-account, other-authenticator options, large text</strong></summary>
+<summary><strong>More captures — onboarding, Scan to Sign In, add-account, other-authenticator options, large text</strong></summary>
 <br/>
+
+| Scan permission | Simulated scanner | Confirm sign-in |
+|---|---|---|
+| <img src="docs/gyauth-authentication-app/screenshots/02a-scan-permission-390.png" width="210" alt="Scan permission explanation"> | <img src="docs/gyauth-authentication-app/screenshots/02b-scan-scanner-390.png" width="210" alt="Scan to Sign In simulated scanner"> | <img src="docs/gyauth-authentication-app/screenshots/02c-scan-confirm-390.png" width="210" alt="Scan to Sign In confirmation"> |
 
 | Welcome / onboarding | Add demo account | Other TOTP apps | 360 px large text |
 |---|---|---|---|
@@ -94,6 +98,7 @@ The production build is offline-capable after one load: a service worker caches 
 |---|---|
 | **Onboarding** | Brand splash animation, Demo disclosure, official vs third-party explanation, language selector, Start demo, Setup guide |
 | **Authenticator** | Four seeded fictional accounts + one addable sample; six-digit clock-driven **demo** code · countdown ring · clipboard copy with feedback · search · favorites · three sorts · rename · delete confirmation · empty & no-result states |
+| **Scan to Sign In** | Distinct Authenticator entry; first-use camera explanation; simulated denial → settings → allow path; built-in valid/expired/invalid/already-used QR samples; separate confirmation with service, account, browser, device, location and time; explicit **Approve sign in** / **Reject**; approved/denied result recorded in Activity; never opens the real camera |
 | **Add account** | Simulated QR scan (camera never opens) and manual entry limited to built-in fake samples with read-only placeholder key |
 | **Requests** | Pending/Processed tabs; simulated notification inbox; request detail with fictional app/device/browser/time/location; number matching; explicit approve confirmation; deny with reason; unknown-request guidance; simulated expiry; idempotent actions |
 | **Activity** | Date-grouped history; All/Approved/Denied/Expired filters; detail sheet; empty, filter-empty, loading and error states |
@@ -136,13 +141,13 @@ flowchart TD
 
 <table>
 <tr><th>Suite</th><th>Command</th><th>Result</th></tr>
-<tr><td>Unit / reducer / i18n (Vitest)</td><td><code>npm test</code></td><td><strong>11 / 11 passed</strong></td></tr>
-<tr><td>Browser interaction groups (Playwright + Chrome)</td><td><code>npm run test:e2e</code></td><td><strong>23 / 23 passed</strong> · 0 runtime errors</td></tr>
-<tr><td>Responsive · dark · large text · accessibility · PWA offline</td><td><code>npm run test:responsive</code></td><td><strong>17 / 17 passed</strong> · true offline reload verified</td></tr>
+<tr><td>Unit / reducer / i18n (Vitest)</td><td><code>npm test</code></td><td><strong>12 / 12 passed</strong></td></tr>
+<tr><td>Browser interaction groups (Playwright + Chrome)</td><td><code>npm run test:e2e</code></td><td><strong>28 / 28 passed</strong> · 0 runtime errors</td></tr>
+<tr><td>Responsive · dark · large text · accessibility · PWA offline</td><td><code>npm run test:responsive</code></td><td><strong>20 / 20 passed</strong> · true offline reload verified</td></tr>
 <tr><td>Android APK build</td><td><code>gradlew assembleDebug</code></td><td><strong>BUILD SUCCESSFUL</strong> · v2 signature valid · no INTERNET permission</td></tr>
 </table>
 
-- Coverage includes onboarding/relaunch, search/no-results, add via simulated QR and manual built-in samples, rename/delete, copy, all request decisions, idempotency, notification→detail, activity filters, themes, three languages, reduce-motion, large text, 360–1024 px, service-worker offline reload and no permission API calls.
+- Coverage includes onboarding/relaunch, search/no-results, add via simulated QR and manual built-in samples, Scan to Sign In permission/scanner/confirmation/approval/rejection/invalid/expired/already-used paths, rename/delete, copy, all request decisions, idempotency, notification→detail, activity filters, themes, three languages, reduce-motion, large text, 360–1024 px, service-worker offline reload and no permission API calls.
 - **Not verified:** physical Android device/emulator run of the APK; formal WCAG audit; independent security testing. The APK was statically verified only.
 - Full evidence: [TEST-REPORT.md](docs/gyauth-authentication-app/TEST-REPORT.md) · [APK Build & Verification](docs/gyauth-authentication-app/APK-BUILD-AND-VERIFICATION.md).
 

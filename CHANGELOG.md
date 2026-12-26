@@ -2,6 +2,23 @@
 
 All notable changes to the GYAuth Pulse demo app are recorded here. This project remains a demo preview; see the release-readiness checklist for production gates.
 
+## [1.0.0-demo.2] — 2026-12-26
+
+### Added
+
+- Separate **Scan to Sign In** demo flow from the Authenticator home: first-use camera explanation, deny → simulated Settings → allow path, simulated scanner with valid / expired / invalid / already-used built-in QR samples, and a dedicated confirmation page showing target service, account, browser, device, approximate location and requested time.
+- Explicit approve/reject actions recorded once in Activity; a processed demo QR reports Already handled; no auto-approval and no real camera access.
+- Android versionCode 2 / versionName `1.0.0-demo.2` debug APK with new SHA-256.
+
+### Changed
+
+- Unit tests 12/12, Playwright interaction groups 28/28, responsive/accessibility/PWA checks 20/20.
+- README, docs, screenshots and app metadata updated for Scan to Sign In.
+
+### Boundary
+
+- Still a local Demo. Scan to Sign In samples are fictional bundled data; no production login, real QR transaction, device key, real TOTP secrets or mandatory 2FA is implemented.
+
 ## [1.0.0-demo.1] — 2026-12-26
 
 ### Added

@@ -201,6 +201,24 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
       return resolveRequest(state, action.id, 'denied', action.now, action.reason);
     case 'EXPIRE_REQUEST':
       return resolveRequest(state, action.id, 'expired', action.now);
+    case 'SCAN_DECISION': {
+      // Scan to Sign In is a separate local demo action from adding a TOTP account.
+      if (state.activity.some((item) => item.requestId === 'scan-demo-request')) return state;
+      return {
+        ...state,
+        activity: [{
+          id: `act-scan-demo-${action.decision}`,
+          requestId: 'scan-demo-request',
+          serviceId: 'alder',
+          accountLabel: 'Work account',
+          status: action.decision,
+          occurredAt: action.now,
+          device: 'MacBook Air',
+          location: 'Kuala Lumpur, Malaysia',
+          ...(action.decision === 'denied' ? { denyReason: 'unrecognized_device' as const } : {}),
+        }, ...state.activity],
+      };
+    }
     case 'TICK': {
       let next = state;
       for (const request of state.requests) {

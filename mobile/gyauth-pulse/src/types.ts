@@ -113,6 +113,7 @@ export type DemoAction =
   | { type: 'APPROVE_REQUEST'; id: string; now: number }
   | { type: 'DENY_REQUEST'; id: string; reason: DenyReason; now: number }
   | { type: 'EXPIRE_REQUEST'; id: string; now: number }
+  | { type: 'SCAN_DECISION'; decision: 'approved' | 'denied'; now: number }
   | { type: 'RENAME_DEVICE'; id: string; name: string }
   | { type: 'REMOVE_DEVICE'; id: string }
   | { type: 'TICK'; now: number };

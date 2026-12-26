@@ -1,10 +1,10 @@
-# Build & Android APK Guide
+﻿# Build & Android APK Guide
 
 > **Update 2026-12-26:** A portable JDK/SDK was later installed outside the repository and an **installable debug-signed Demo APK** was built and verified. See [APK-BUILD-AND-VERIFICATION.md](APK-BUILD-AND-VERIFICATION.md) for the artifact path, SHA-256 and limitations. The original blocker notes below describe the earlier environment and the production release gates that still apply (no release signing/device testing).
 
 ## 1. Web/PWA demo build (works in this environment)
 
-Requirements: Node.js 20+ and npm. Run from `GYAuth/mobile/gyauth-pulse`:
+Requirements: Node.js 20+ and npm. Run from `mobile/gyauth-pulse`:
 
 ```powershell
 npm install
@@ -62,7 +62,7 @@ On a machine with:
 - Android Studio or Android command-line tools, with an SDK platform/build-tools/licence accepted and `ANDROID_HOME` set,
 - Node 20+ and npm,
 
-run from `GYAuth/mobile/gyauth-pulse`:
+run from `mobile/gyauth-pulse`:
 
 ```powershell
 npm install
@@ -76,9 +76,9 @@ cd android
 .\gradlew.bat assembleDebug    # macOS/Linux: ./gradlew assembleDebug
 ```
 
-Expected debug output path (the actual built artifact was copied to `mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk`):
+Expected debug output path (the actual built artifact was copied to `mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk`):
 
-`GYAuth/mobile/gyauth-pulse/android/app/build/outputs/apk/debug/app-debug.apk`
+`mobile/gyauth-pulse/android/app/build/outputs/apk/debug/app-debug.apk`
 
 Notes for that future build:
 
@@ -93,7 +93,7 @@ If a native binary is required immediately, use the local PWA in a Chrome Androi
 ## 3. Test commands
 
 ```powershell
-cd GYAuth/mobile/gyauth-pulse
+cd mobile/gyauth-pulse
 npm test
 npm run test:e2e
 npm run test:responsive

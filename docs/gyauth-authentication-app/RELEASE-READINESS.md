@@ -25,6 +25,7 @@
 
 - Original GYAuth Pulse brand mark, light/dark/system themes, three locale dictionaries, responsive phone layout, PWA manifest + offline shell.
 - Local-only accounts, requests, activity, devices, preferences, idempotent approve/deny/expire actions, add/search/favorite/sort/rename/delete, device rename/remove, reset/replay and Demo Lab states.
+- Local-only **Scan to Sign In** demo: simulated camera permission/denied/settings path, bundled valid/expired/invalid/already-used QR samples, explicit service/account/browser/device/location confirmation, approve/reject recorded in Activity, already-handled guard. This is **not** a production QR login protocol.
 - Native bottom sheet focus/trap/Escape/restore, accessible names, reduced motion, large text, 360–1024 px no-overflow checks, zero permission API calls in instrumented E2E.
 
 *This checklist tracks readiness honestly; completed demo capabilities above are not substitutes for the unchecked production work.*

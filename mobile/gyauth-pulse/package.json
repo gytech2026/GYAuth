@@ -1,7 +1,7 @@
 {
   "name": "gyauth-pulse-demo",
   "private": true,
-  "version": "1.0.0-demo.1",
+  "version": "1.0.0-demo.2",
   "type": "module",
   "description": "GYAuth Pulse — a clearly-labelled, local-only demo of the official GYAuth Authentication App.",
   "scripts": {

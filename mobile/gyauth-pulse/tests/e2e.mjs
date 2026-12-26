@@ -234,6 +234,85 @@ try {
     await context.close();
   }
 
+  // ── Scan to Sign In: separate entry, permission, samples, explicit approval ─
+  {
+    const { context, page } = await freshContext();
+    await enterDemo(page);
+    await step('Scan to Sign In is a distinct Authenticator entry with first-use camera explanation and denial/settings path', async () => {
+      await page.getByRole('button', { name: /Scan to Sign In/ }).click();
+      await page.getByRole('heading', { name: 'Use camera to scan a sign-in code?' }).waitFor();
+      const permission = await bodyText(page);
+      assert.match(permission, /simulated scanner and never opens your real camera/);
+      assert.equal(await page.getByRole('button', { name: 'Approve sign in' }).count(), 0);
+      await page.getByRole('button', { name: 'Don’t allow' }).click();
+      await page.getByRole('heading', { name: 'Camera access is off' }).waitFor();
+      await page.getByRole('button', { name: 'Open settings' }).click();
+      await page.getByRole('heading', { name: 'Camera settings (demo)' }).waitFor();
+      await page.getByRole('button', { name: 'Allow camera for demo' }).click();
+      await page.getByRole('heading', { name: 'Scan a sign-in QR code' }).waitFor();
+      assert.equal(await page.locator('.signin-sample').count(), 4);
+      await assertA11yNames(page, 'scan scanner');
+    });
+    await step('invalid, expired and already-used sign-in QR samples show clear messages and can rescan', async () => {
+      for (const [sample, heading] of [['Invalid code', 'Not a GYAuth sign-in code'], ['Expired code', 'QR code expired'], ['Already used code', 'Already handled']]) {
+        await page.getByRole('button', { name: `Scan demo sample: ${sample}` }).click();
+        await page.getByRole('heading', { name: heading }).waitFor();
+        await page.getByRole('button', { name: 'Scan another code' }).click();
+        await page.getByRole('heading', { name: 'Scan a sign-in QR code' }).waitFor();
+      }
+    });
+    await step('valid QR shows a separate confirm page with target service, browser, device and time; scanning never auto-approves', async () => {
+      await page.getByRole('button', { name: 'Scan demo sample: Valid sign-in code' }).click();
+      await page.getByRole('heading', { name: 'Confirm sign-in' }).waitFor();
+      const confirm = await bodyText(page);
+      assert.match(confirm, /Alder Workspace/);
+      assert.match(confirm, /MacBook Air/);
+      assert.match(confirm, /Chrome 132 on macOS/);
+      assert.match(confirm, /Kuala Lumpur, Malaysia/);
+      assert.match(confirm, /Approve sign in/);
+      assert.match(confirm, /Reject/);
+      // Still on the confirmation page until an explicit button click.
+      assert.equal(await page.getByRole('heading', { name: 'Sign-in approved' }).count(), 0);
+      assert.equal(await page.getByRole('heading', { name: 'Scan a sign-in QR code' }).count(), 0);
+      await page.getByRole('button', { name: 'Approve sign in' }).click();
+      await page.getByRole('heading', { name: 'Sign-in approved' }).waitFor();
+      assert.match(await bodyText(page), /No real login was performed/);
+      await page.getByRole('button', { name: 'View activity' }).click();
+      await page.locator('h1').filter({ hasText: 'Activity' }).waitFor();
+      const activity = await bodyText(page);
+      assert.match(activity, /Alder Workspace/);
+      assert.match(activity, /MacBook Air/);
+      assert.match(activity, /Approved/);
+    });
+    await step('a previously processed sign-in QR is rejected as already handled after approval', async () => {
+      await goTab(page, 'Authenticator');
+      await page.getByRole('button', { name: /Scan to Sign In/ }).click();
+      await page.getByRole('button', { name: 'Continue to demo scanner' }).click();
+      await page.getByRole('button', { name: 'Scan demo sample: Valid sign-in code' }).click();
+      await page.getByRole('heading', { name: 'Already handled' }).waitFor();
+      assert.match(await bodyText(page), /already handled \(Approved\)/i);
+    });
+    await context.close();
+  }
+  {
+    const { context, page } = await freshContext();
+    await enterDemo(page);
+    await step('Reject on scan confirm records a denied result in Activity without approving', async () => {
+      await page.getByRole('button', { name: /Scan to Sign In/ }).click();
+      await page.getByRole('button', { name: 'Continue to demo scanner' }).click();
+      await page.getByRole('button', { name: 'Scan demo sample: Valid sign-in code' }).click();
+      await page.getByRole('button', { name: 'Reject' }).click();
+      await page.getByRole('heading', { name: 'Sign-in rejected' }).waitFor();
+      await page.getByRole('button', { name: 'View activity' }).click();
+      await page.locator('h1').filter({ hasText: 'Activity' }).waitFor();
+      const activity = await bodyText(page);
+      assert.match(activity, /Alder Workspace/);
+      assert.match(activity, /MacBook Air/);
+      assert.match(activity, /Denied/);
+    });
+    await context.close();
+  }
+
   // ── Requests: notification entry, deny, expiry, empty pending ─────────────
   {
     const { context, page } = await freshContext();

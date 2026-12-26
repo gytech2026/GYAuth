@@ -73,6 +73,21 @@ try {
   await page.locator('h1').filter({ hasText: 'Authenticator' }).waitFor();
   await check('Authenticator 390 light: no overflow, accessible controls', async () => { await assertNoOverflow(page, 'auth-390'); await assertNames(page, 'auth-390'); });
   await shot(page, '02-authenticator-light-390.png');
+  // Scan to Sign In is a distinct permission → scanner → confirmation flow.
+  await page.getByRole('button', { name: /Scan to Sign In/ }).click();
+  await page.getByRole('heading', { name: 'Use camera to scan a sign-in code?' }).waitFor();
+  await check('Scan permission explainer 390: no overflow, accessible controls', async () => { await assertNoOverflow(page, 'scan-permission-390'); await assertNames(page, 'scan-permission-390'); });
+  await shot(page, '02a-scan-permission-390.png');
+  await page.getByRole('button', { name: 'Continue to demo scanner' }).click();
+  await page.getByRole('heading', { name: 'Scan a sign-in QR code' }).waitFor();
+  await check('Scan to Sign In scanner 390: no overflow, accessible controls', async () => { await assertNoOverflow(page, 'scan-scanner-390'); await assertNames(page, 'scan-scanner-390'); });
+  await shot(page, '02b-scan-scanner-390.png');
+  await page.getByRole('button', { name: 'Scan demo sample: Valid sign-in code' }).click();
+  await page.getByRole('heading', { name: 'Confirm sign-in' }).waitFor();
+  await check('Scan to Sign In confirmation 390: no overflow, accessible controls', async () => { await assertNoOverflow(page, 'scan-confirm-390'); await assertNames(page, 'scan-confirm-390'); });
+  await shot(page, '02c-scan-confirm-390.png');
+  await page.getByRole('button', { name: 'Close scan' }).click();
+  await page.locator('h1').filter({ hasText: 'Authenticator' }).waitFor();
   // Add-account sheet preview.
   await page.getByRole('button', { name: 'Add demo account' }).click();
   await page.locator('.pulse-sheet').waitFor();

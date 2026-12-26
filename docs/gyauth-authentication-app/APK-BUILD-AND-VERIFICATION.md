@@ -1,4 +1,4 @@
-# GYAuth Pulse — Android Debug APK Build Record
+﻿# GYAuth Pulse — Android Debug APK Build Record
 
 **Date:** 2026-12-26 (Asia/Kuala_Lumpur)
 **Result:** an **installable, debug-signed Demo APK** was built successfully from the GYAuth Pulse demo.
@@ -9,13 +9,13 @@
 
 | Field | Value |
 |---|---|
-| Actual file | `GYAuth/mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk` |
-| Size | 8,733,220 bytes (~8.73 MB) |
-| SHA-256 | `818af20e8fc29d4aa302fe000154029a879d7d76ed14f3fce45e578db6fbc3b4` |
-| SHA-256 sidecar | `GYAuth-Pulse-1.0.0-demo.1-debug.apk.sha256` in the same folder |
+| Actual file | `mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk` |
+| Size | 8,739,772 bytes (~8.74 MB) |
+| SHA-256 | `78a1ea1f7363d832498ecdc0cb772cb993243a7d745c06af6dfe9f85c41d0025` |
+| SHA-256 sidecar | `GYAuth-Pulse-1.0.0-demo.2-debug.apk.sha256` in the same folder |
 | Package / applicationId | `com.gytech.gyauth.pulse.demo` |
 | Display label | **GYAuth Pulse Demo** |
-| versionCode / versionName | `1` / `1.0.0-demo.1` |
+| versionCode / versionName | `2` / `1.0.0-demo.2` |
 | minSdk / targetSdk / compileSdk | `26` / `37` / `37` |
 | Signing | APK Signature Scheme v2 valid; certificate `C=US, O=Android, CN=Android Debug` (fingerprint SHA-256 `f207763e3790f57e22ed30ee1aff19a5e81cb6dbfc9fbabbe293e74c194a6b60`) |
 | Permissions | No `android.permission.INTERNET`; only the AndroidX-generated `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. Camera/location/notification runtime permissions are not requested. |
@@ -36,11 +36,11 @@ The prior environment lacked Java/Android tools. Portable copies were installed 
 - Android build-tools `36.0.0`, `37.0.0` and platform-tools `37.0.3`
 - Gradle `9.8.2` via the generated wrapper
 
-The generated project lives in `GYAuth/mobile/gyauth-pulse/android/` (Capacitor 9.2.1 template); Capacitor packages were added to `package.json`/`package-lock.json`.
+The generated project lives in `mobile/gyauth-pulse/android/` (Capacitor 9.2.1 template); Capacitor packages were added to `package.json`/`package-lock.json`.
 
 ## Reproducible build commands (with JDK + Android SDK available)
 
-From `GYAuth/mobile/gyauth-pulse` on a normal machine with JDK 21+ and Android SDK platform 37/build-tools 37:
+From `mobile/gyauth-pulse` on a normal machine with JDK 21+ and Android SDK platform 37/build-tools 37:
 
 ```powershell
 npm install
@@ -66,12 +66,12 @@ $env:TEMP = '<workspace>\.dsh\android-build\tmp'; $env:TMP = $env:TEMP
 $env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
 ```
 
-and copied the generated `GYAuth/mobile/gyauth-pulse/android` source into `.dsh/android-build/project` for Gradle. The source copy under `mobile/gyauth-pulse/android` is the canonical project; `.dsh/android-build` is local tooling/evidence only and is never committed.
+and copied the generated `mobile/gyauth-pulse/android` source into `.dsh/android-build/project` for Gradle. The source copy under `mobile/gyauth-pulse/android` is the canonical project; `.dsh/android-build` is local tooling/evidence only and is never committed.
 
 ## Verification actually performed
 
 - `gradlew.bat --no-daemon assembleDebug` → **BUILD SUCCESSFUL**, 62 tasks (final rebuild: 13 executed, 49 up-to-date).
-- `aapt2 dump badging` → package `com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.1`, targetSdk 37, application-label `GYAuth Pulse Demo`, **no INTERNET permission**.
+- `aapt2 dump badging` → package `com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.2`, targetSdk 37, application-label `GYAuth Pulse Demo`, **no INTERNET permission**.
 - `apksigner verify --verbose --print-certs` → **Verifies**; v2 scheme true; one `Android Debug` signer.
 - SHA-256 checksum recorded and copied beside artifact.
 - Branded launcher/adaptive icon PNGs and 11 branded splash PNGs generated; source icon is the same GYAuth Pulse mark used by the PWA.

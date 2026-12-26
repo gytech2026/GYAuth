@@ -101,6 +101,17 @@ describe('Requests and Activity demo actions', () => {
 });
 
 describe('Devices and preferences', () => {
+  it('records a Scan to Sign In decision once and shares it with Activity', () => {
+    let state = createInitialState(NOW, true);
+    const before = state.activity.length;
+    state = demoReducer(state, { type: 'SCAN_DECISION', decision: 'approved', now: NOW + 100 });
+    expect(state.activity).toHaveLength(before + 1);
+    expect(state.activity[0]).toMatchObject({ requestId: 'scan-demo-request', status: 'approved', serviceId: 'alder', accountLabel: 'Work account' });
+    state = demoReducer(state, { type: 'SCAN_DECISION', decision: 'denied', now: NOW + 200 });
+    expect(state.activity).toHaveLength(before + 1);
+    expect(state.activity[0].status).toBe('approved');
+  });
+
   it('renames devices, removes only non-current devices, and confirms current device stays', () => {
     let state = createInitialState(NOW, true);
     state = demoReducer(state, { type: 'RENAME_DEVICE', id: 'dev-ipad', name: '  Travel   iPad ' });

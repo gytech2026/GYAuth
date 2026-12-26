@@ -5,9 +5,9 @@
 
 | Suite | Command | Result | Evidence |
 |---|---|---|---|
-| Unit / logic — Vitest | `cd GYAuth/mobile/gyauth-pulse && npm test` | **11/11 passed** | console + `src/demoState.test.ts` |
-| Browser interactions — Playwright | `npm run test:e2e` | **23/23 groups passed**, 0 runtime/console errors | `mobile/gyauth-pulse/test-results/e2e-results.json` |
-| Responsive / dark / large text / a11y / PWA offline | `npm run test:responsive` | **17/17 passed**, 0 runtime errors | `mobile/gyauth-pulse/test-results/responsive-results.json` |
+| Unit / logic — Vitest | `cd mobile/gyauth-pulse && npm test` | **12/12 passed** | console + `src/demoState.test.ts` |
+| Browser interactions — Playwright | `npm run test:e2e` | **28/28 groups passed**, 0 runtime/console errors | `mobile/gyauth-pulse/test-results/e2e-results.json` |
+| Responsive / dark / large text / a11y / PWA offline | `npm run test:responsive` | **20/20 passed**, 0 runtime errors | `mobile/gyauth-pulse/test-results/responsive-results.json` |
 
 ---
 
@@ -27,9 +27,9 @@
 - Reset restores fixtures and keeps onboarded=true; Replay welcome sets onboarded=false.
 - All three dictionaries have identical key sets; Chinese/Malay strings differ from English; interpolation resolves `{service}`.
 
-## 2. Playwright interaction suite — 23 groups
+## 2. Playwright interaction suite — 28 groups
 
-Actual run output: **23/23 passed, runtime errors=0**. Covered:
+Actual run output: **28/28 passed, runtime errors=0**. Covered:
 
 1. First launch shows branded splash then Demo welcome with official/third-party distinction.
 2. Welcome language selector switches English → 简体中文 → Bahasa Melayu → English.
@@ -54,17 +54,25 @@ Actual run output: **23/23 passed, runtime errors=0**. Covered:
 21. Linked devices: detail, rename, remove confirmation, current device remove disabled/explained, back to Settings.
 22. Help & About: Switching phones / Lost device / Can't verify / Other apps / About; real official website href; no download/store links; version.
 23. Privacy sheet, licenses sheet, reset confirmation + toast, replay welcome.
+24. Scan to Sign In entry is separate from adding an account; first-use camera explanation; deny → settings → allow path reaches simulated scanner with four samples.
+25. Invalid, expired and already-used sign-in QR samples show distinct guidance and allow rescanning.
+26. Valid QR opens a separate confirmation page with target service, account, browser, device, approximate location and requested time; no auto-approval occurs.
+27. Approve sign in records an Approved Activity entry; rescanning the same valid demo QR is reported as Already handled.
+28. Reject records a Denied Activity entry without approving.
 
 Accessible-name scan is performed on Authenticator and Request detail; all interactive controls without visible text have aria-label/labels.
 
-## 3. Playwright responsive/visual/accessibility/PWA suite — 17 checks
+## 3. Playwright responsive/visual/accessibility/PWA suite — 20 checks
 
-Actual run output: **17/17 passed, runtime errors=0**.
+Actual run output: **20/20 passed, runtime errors=0**.
 
 | Check | Result |
 |---|---|
 | Welcome 390×844 no overflow; accessible controls | PASS |
 | Authenticator 390 light no overflow / accessible names | PASS |
+| Scan permission explainer 390 fits / labelled | PASS |
+| Scan to Sign In simulated scanner 390 fits / labelled | PASS |
+| Scan to Sign In confirmation 390 fits / labelled | PASS |
 | Add-account sheet 390 fits / labelled | PASS |
 | Requests 390 no overflow / accessible names | PASS |
 | Request detail 390 no overflow / accessible names | PASS |
@@ -81,7 +89,7 @@ Actual run output: **17/17 passed, runtime errors=0**.
 | 360 + Simplified Chinese + system dark preference: fits, Chinese content renders | PASS |
 | PWA manifest 200, all icons 200 with real bytes; service worker controls page; **actual browser offline reload** succeeds via cache | PASS |
 
-Screenshots from this suite are saved in `docs/gyauth-authentication-app/screenshots/` (16 app screenshots). They were captured at 390×844, 360×800, 768×1024 and 1440×900 as named.
+Screenshots from this suite are saved in `docs/gyauth-authentication-app/screenshots/` (19 app screenshots). They were captured at 390×844, 360×800, 768×1024 and 1440×900 as named.
 
 ## 4. Build result
 
@@ -94,9 +102,9 @@ Screenshots from this suite are saved in `docs/gyauth-authentication-app/screens
 
 **Android build update:** a portable JDK 21 + Android SDK 37/build-tools 37 were later installed outside the repository. `gradlew assembleDebug` succeeded and produced a debug-signed Demo APK:
 
-- Path: `mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk`
-- SHA-256: `818af20e8fc29d4aa302fe000154029a879d7d76ed14f3fce45e578db6fbc3b4`
-- `aapt2 dump badging`: `com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.1`, label `GYAuth Pulse Demo`, minSdk 26 / targetSdk 37, no INTERNET permission.
+- Path: `mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk`
+- SHA-256: `78a1ea1f7363d832498ecdc0cb772cb993243a7d745c06af6dfe9f85c41d0025`
+- `aapt2 dump badging`: `com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.2`, label `GYAuth Pulse Demo`, minSdk 26 / targetSdk 37, no INTERNET permission.
 - `apksigner verify`: v2 **Verifies**, one Android Debug signer (not a release key).
 - Build verification details: [APK-BUILD-AND-VERIFICATION.md](APK-BUILD-AND-VERIFICATION.md).
 

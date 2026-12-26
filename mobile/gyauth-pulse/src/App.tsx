@@ -154,7 +154,7 @@ export default function App() {
               onOpenHelp={(section) => setOverlay({ name: 'help', section, returnTo: 'devices' })}
             />
           ) : tab === 'auth' ? (
-            <AuthenticatorPage />
+            <AuthenticatorPage onOpenActivity={() => goTab('activity')} />
           ) : tab === 'requests' ? (
             <RequestsPage selectedId={selectedRequestId} onSelect={setSelectedRequestId} />
           ) : tab === 'activity' ? (

@@ -8,6 +8,7 @@ import type { TranslationKey } from '../i18n';
 import { useDemo } from '../state/DemoContext';
 import type { DemoAccount } from '../types';
 import { AddAccountSheet } from './AddAccountSheet';
+import { ScanToSignIn } from './ScanToSignIn';
 
 type SortMode = 'favorites' | 'name' | 'recent';
 type AuthSheet =
@@ -63,13 +64,14 @@ function CircularCountdown({ seconds, total }: { seconds: number; total: number 
   );
 }
 
-export function AuthenticatorPage() {
+export function AuthenticatorPage({ onOpenActivity }: { onOpenActivity: () => void }) {
   const { state, dispatch, t, notify, locale } = useDemo();
   const now = useNow(1000);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortMode>('favorites');
   const [sheet, setSheet] = useState<AuthSheet>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [scanOpen, setScanOpen] = useState(false);
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => () => {
@@ -114,6 +116,7 @@ export function AuthenticatorPage() {
   const seconds = secondsLeft(now);
   const hasAccounts = state.accounts.length > 0;
   const clearedQuery = () => setQuery('');
+  if (scanOpen) return <ScanToSignIn onClose={() => setScanOpen(false)} onOpenActivity={onOpenActivity} />;
 
   return (
     <div className="page-stack authenticator-page">
@@ -127,6 +130,12 @@ export function AuthenticatorPage() {
           <Icon name="plus" size={18} /> <span>{t('auth.add')}</span>
         </button>
       </header>
+
+      <button type="button" className="scan-signin-cta" onClick={() => setScanOpen(true)}>
+        <span className="scan-signin-cta-icon"><Icon name="camera" size={23} /></span>
+        <span className="scan-signin-cta-copy"><strong>{t('scan.cta')}</strong><small>{t('scan.ctaSub')}</small></span>
+        <Icon name="chevron-right" size={19} />
+      </button>
 
       {hasAccounts && (
         <div className="auth-controls">

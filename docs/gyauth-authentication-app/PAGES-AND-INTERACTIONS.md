@@ -138,7 +138,7 @@ A fifth built-in sample, **Harbor Design** (`hello@harbor.example`), is initiall
 | Help & About | Opens Help page |
 | Privacy in this demo | Sheet explains localStorage-only fictional data, no camera/notification collection, clearing site data removes demo |
 | Open-source licenses | Sheet lists React/React DOM/Vite and points to `THIRD_PARTY_NOTICES.md` |
-| Version / build | `1.0.0-demo.1`, Demo pill, "Demo build · local-only" |
+| Version / build | `1.0.0-demo.2`, Demo pill, "Demo build · local-only" |
 | Demo lab | Data state: Normal / Empty / Loading / Load error (applies to Requests & Activity); Offline preview switch; Reset demo data (confirmation → restore fixtures); Replay welcome screen |
 | Reset | Confirmation sheet explains scope; confirms reset all demo accounts/requests/activity/devices/preferences; stays inside app and shows toast |
 
@@ -154,3 +154,17 @@ Topics in horizontally scrollable accessible tabs (with `aria-current="page"`):
 6. **About** — official description, **Official app availability: not yet available for public download; coming soon** (no download link/store buttons), official website link `https://gyauth.great-site.net` (opened new tab, `rel="noopener noreferrer"`), support channel worded as "Your GYAuth administrator — no public support email is listed in the repository." (no invented email/phone), version and Demo build type.
 
 ---
+
+## Scan to Sign In (demo)
+
+Entry: a distinct dark deep-sea CTA on the **Authenticator** home, separate from Add account. It never opens a real camera and never requests a browser permission; the scanner and OS settings are explicitly simulated.
+
+1. **First-use permission explanation** — describes camera purpose and states nothing is recorded/uploaded; choices Continue to demo scanner, Don't allow, Not now.
+2. **Denied** — explains camera access is off, offers **Back** and **Open settings**.
+3. **Simulated Settings** — labelled camera permission row and Allow camera for demo → scanner; never touches real OS settings.
+4. **Scanner** — simulated viewfinder plus four built-in sample QR buttons: Valid sign-in code, Expired code, Invalid code, Already used code.
+5. **Confirm sign-in** — separate from TOTP add/TOTP request detail. Shows target service, account label/email, browser, device, approximate location, requested time. Scanning alone never approves; only explicit **Approve sign in** or **Reject** records a result.
+6. **Results** — approved/rejected copy says no real login was performed; invalid/expired/already-used results offer Scan another code. Approved/rejected action adds one Activity event for Alder Workspace · Work account · MacBook Air · Kuala Lumpur, Malaysia. A second scan of the valid sample after a decision reports Already handled and never duplicates the Activity entry.
+7. **Activity** — approved scan appears under Approved; rejected scan appears under Denied with unrecognized-device reason; View activity is available from result screen.
+
+All samples are fictional. No QR payload is generated, parsed, validated or sent to GYAuth; production Scan to Sign In remains a release gate.

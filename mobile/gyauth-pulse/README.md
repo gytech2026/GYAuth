@@ -1,12 +1,12 @@
-# GYAuth Pulse — GYAuth Authentication App Demo
+﻿# GYAuth Pulse — GYAuth Authentication App Demo
 
 > **DEMO BUILD.** The official verification companion for GYAuth — shown here as a local-only, interactive product prototype. It is **not** a production authenticator, does not generate or store real TOTP secrets, and never contacts GYAuth or any authentication endpoint.
 
 **Product name:** GYAuth Authentication App  
 **Brand concept:** GYAuth Pulse  
-**Version:** `1.0.0-demo.1`  
+**Version:** `1.0.0-demo.2`  
 **Platform:** Android-first product direction, responsive web prototype sized for iOS and Android viewports (360–430 px phones, 768 px tablet, up to 1024 px review viewport; centred phone shell on wide desktops).  
-**Status:** runnable locally, offline-capable PWA build; **debug-signed Demo APK built** at `artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk` — not a production release; see [APK-BUILD-AND-VERIFICATION.md](../../docs/gyauth-authentication-app/APK-BUILD-AND-VERIFICATION.md).
+**Status:** runnable locally, offline-capable PWA build; **debug-signed Demo APK built** at `artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk` — not a production release; see [APK-BUILD-AND-VERIFICATION.md](../../docs/gyauth-authentication-app/APK-BUILD-AND-VERIFICATION.md).
 
 ---
 
@@ -15,7 +15,7 @@
 Prerequisites: Node.js 20+ (verified with Node 24.22), npm, Google Chrome for the Playwright tests.
 
 ```powershell
-cd GYAuth/mobile/gyauth-pulse
+cd mobile/gyauth-pulse
 npm install
 npm run dev          # http://127.0.0.1:5174
 # or production-like static preview:
@@ -59,7 +59,7 @@ Alternative considered: React Native/Expo. It would need Android/iOS native tool
 ## 3. Project map
 
 ```
-GYAuth/mobile/gyauth-pulse/
+mobile/gyauth-pulse/
 ├─ brand/app-icon.svg             Brand source artwork (abstract G + orbit + halo)
 ├─ public/icons/                  SVG + rendered 192/512/maskable/apple-touch PNGs
 ├─ public/manifest.webmanifest    PWA metadata, standalone display, icon entries
@@ -127,10 +127,10 @@ Before any production claim, complete the checklist in [RELEASE-READINESS.md](..
 
 A portable JDK 21 + Android SDK 37/build-tools 37 were installed outside the repository; `gradlew assembleDebug` succeeded. The resulting **debug-signed Demo APK** is:
 
-`artifacts/demo/GYAuth-Pulse-1.0.0-demo.1-debug.apk`
+`artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk`
 
-- SHA-256 `818af20e8fc29d4aa302fe000154029a879d7d76ed14f3fce45e578db6fbc3b4`
-- label `GYAuth Pulse Demo`, id `com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.1`, minSdk 26 / targetSdk 37
+- SHA-256 `78a1ea1f7363d832498ecdc0cb772cb993243a7d745c06af6dfe9f85c41d0025`
+- label `GYAuth Pulse Demo`, id `com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.2`, minSdk 26 / targetSdk 37
 - APK v2 signature: **Android Debug** certificate (not a production signing key); no INTERNET permission
 - `aapt2 dump badging` + `apksigner verify` passed; **no device/emulator launch test** was possible
 
