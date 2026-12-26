@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GYAuth Pulse Demo</string>
+    <string name="title_activity_main">GYAuth Pulse Demo</string>
+    <string name="package_name">com.gytech.gyauth.pulse.demo</string>
+    <string name="custom_url_scheme">com.gytech.gyauth.pulse.demo</string>
+</resources>

@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible bug in the GYAuth Pulse demo app. Never include secrets or real account data.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real TOTP secrets, recovery codes, passwords, tokens, private keys or production logs.** For security vulnerabilities use the private advisory process in SECURITY.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - GYAuth Pulse mobile demo
+        - Android debug APK
+        - Documentation / tooling
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ... 2. Tap ... 3. Observe ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Browser / OS / viewport / app version (e.g. Chrome 132, Android 15, 390x844, 1.0.0-demo.1)"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have removed all secrets and real user data from this report.
+          required: true

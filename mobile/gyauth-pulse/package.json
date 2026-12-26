@@ -1,0 +1,32 @@
+{
+  "name": "gyauth-pulse-demo",
+  "private": true,
+  "version": "1.0.0-demo.1",
+  "type": "module",
+  "description": "GYAuth Pulse — a clearly-labelled, local-only demo of the official GYAuth Authentication App.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:responsive": "node tests/responsive.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "playwright-core": "^1.58.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^4.0.18"
+  }
+}

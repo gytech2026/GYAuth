@@ -1,0 +1,38 @@
+# Secrets and local configuration — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.rnd
+
+# Runtime data / logs / local databases
+storage/error.log
+storage/logs/
+*.log
+*.sqlite
+*.db
+
+# Local tooling, evidence, backups and test outputs
+.dsh/
+backups/
+releases/
+test-results/
+coverage/
+playwright-report/
+
+# Dependencies and build caches (install/lockfile-driven)
+mobile/gyauth-pulse/node_modules/
+mobile/gyauth-pulse/ios/
+node_modules/
+**/*.tsbuildinfo
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

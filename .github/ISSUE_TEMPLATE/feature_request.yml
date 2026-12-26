@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a product or engineering improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What user problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Outline expected behaviour, UX and alternatives considered.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Demo / prototype enhancement
+        - Production authentication or security change (requires architecture and security review)
+        - Documentation / developer experience
+        - Design / accessibility
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety acknowledgement
+      options:
+        - label: I understand production authentication, recovery, device-binding or mandatory-2FA changes require review by an experienced authentication owner and independent security sign-off before deployment.
+          required: true

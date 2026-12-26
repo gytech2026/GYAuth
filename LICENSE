@@ -1,0 +1,16 @@
+GYAuth Pulse / GYAuth
+Copyright (c) 2026 GYTech (gytech2026). All rights reserved.
+
+This repository is made publicly viewable for evaluation, review and
+collaboration with GYTech. No license is granted to copy, modify, distribute,
+sublicense, publish, deploy or use this software or its brand assets for any
+commercial or production authentication service without prior written
+permission from the copyright holder.
+
+The GYAuth Pulse name, logo and visual identity are proprietary brand assets.
+The demo is provided "as is" without warranty of any kind. It is not a
+production authenticator and must not be represented as one.
+
+Third-party dependencies remain under their own licenses. See
+mobile/gyauth-pulse/THIRD_PARTY_NOTICES.md and the license files in its
+resolved node_modules / Android Gradle dependencies.
