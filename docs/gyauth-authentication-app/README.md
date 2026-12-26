@@ -13,6 +13,7 @@ This public repository is the official download and documentation home for the G
 | [Build & APK guide](BUILD-AND-APK.md) | PWA and Android native build steps |
 | [APK build & verification](APK-BUILD-AND-VERIFICATION.md) | Actual debug APK path, SHA-256, build toolchain, verification and limitations |
 | [Release readiness](RELEASE-READINESS.md) | Formal production review checklist — all gates still open |
+| [Production delivery audit — 2026-12-26](PRODUCTION-DELIVERY-AUDIT-2026-12-26.md) | Actual repo/tool/signing audit and concrete blockers; production delivery is blocked |
 | [Mobile README](../../mobile/gyauth-pulse/README.md) | Source map, quick start, framework choice, demo data/persistence |
 | [Screenshots](screenshots/) | App screenshots (light/dark/360/large text/locales) |
 
