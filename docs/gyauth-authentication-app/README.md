@@ -1,42 +1,30 @@
-﻿# GYAuth Authentication App — Documentation Hub
+# GYAuth Authentication App — Documentation
 
-**Product:** GYAuth Authentication App · **Brand:** GYAuth Pulse · **Version:** `1.0.0-demo.2`  
-**Status:** local-only interactive Demo with a debug-signed Android APK; **not production-ready**.
+**Product:** GYAuth Authentication App · **Interface state:** preview · **Version:** `1.0.0-preview.1`  
+**Status:** reusable product UI only; authentication services are not connected.
 
-This public repository is the official download and documentation home for the GYAuth Authentication App. The GYAuth website source, PHP dependencies and operational documentation are private and are not part of this repository.
+This public repository is the official app download and documentation home. Website source, database configuration, user data and signing material are private and are not included.
 
 | Document | Purpose |
 |---|---|
-| [Pages & interactions](PAGES-AND-INTERACTIONS.md) | Every app screen, seeded demo account/request/device, interaction and state |
-| [Design system](DESIGN-SYSTEM.md) | Icon rationale, light/dark/status tokens, typography, components, accessibility |
-| [Test report](TEST-REPORT.md) | Actual commands, counts, coverage and known limitations |
-| [Build & APK guide](BUILD-AND-APK.md) | PWA and Android native build steps |
-| [APK build & verification](APK-BUILD-AND-VERIFICATION.md) | Actual debug APK path, SHA-256, build toolchain, verification and limitations |
-| [Release readiness](RELEASE-READINESS.md) | Formal production review checklist — all gates still open |
-| [Production delivery audit — 2026-12-26](PRODUCTION-DELIVERY-AUDIT-2026-12-26.md) | Actual repo/tool/signing audit and concrete blockers; production delivery is blocked |
-| [Mobile README](../../mobile/gyauth-pulse/README.md) | Source map, quick start, framework choice, demo data/persistence |
-| [Screenshots](screenshots/) | App screenshots (light/dark/360/large text/locales) |
+| [Pages and interactions](PAGES-AND-INTERACTIONS.md) | Preview screens, empty/unavailable states and removed demo features |
+| [Design system](DESIGN-SYSTEM.md) | Brand mark, palette, typography, accessibility and reusable components |
+| [Test report](TEST-REPORT.md) | Actual commands, counts, scope limits |
+| [APK build record](APK-BUILD-AND-VERIFICATION.md) | Artifact path, checksum, version, signature facts |
+| [Android release operations](ANDROID-RELEASE-OPERATIONS.md) | Portable toolchain, version policy, signing custodian and device acceptance roles |
+| [Ownership and acceptance](OWNERSHIP-AND-ACCEPTANCE.md) | Accountable roles and conditions for real TOTP, Scan to Sign In, devices, activity |
+| [Release readiness](RELEASE-READINESS.md) | Production gates still open |
+| [Production delivery audit](PRODUCTION-DELIVERY-AUDIT-2026-12-26.md) | Audit evidence and production blockers |
+| [Mobile source README](../../mobile/gyauth-pulse/README.md) | Source map and local commands |
+| [Screenshots](screenshots/) | Current formal preview screenshots only |
 
-## Quick start
+## Preview APK
 
-```powershell
-cd mobile/gyauth-pulse
-npm install
-npm run dev            # http://127.0.0.1:5174
-# production build / preview
-npm run build
-npm run preview        # http://127.0.0.1:4174
-```
+`mobile/gyauth-pulse/artifacts/preview/GYAuth-Authentication-App-1.0.0-preview.1-debug.apk`  
+SHA-256: `832723c06ab63673e753c68aa90e86979a78fa6a6e69a97ad22b01927d1b9d1b`
 
-## APK
+Debug-signed preview only. Not a production release and not device-tested. Real account, code, approval or activity data does not exist in this build.
 
-**A debug-signed Demo APK is available in this repository:**
+## What remains blocked
 
-`mobile/gyauth-pulse/artifacts/demo/GYAuth-Pulse-1.0.0-demo.2-debug.apk`  
-SHA-256: `78a1ea1f7363d832498ecdc0cb772cb993243a7d745c06af6dfe9f85c41d0025`
-
-It installs as **GYAuth Pulse Demo** (`com.gytech.gyauth.pulse.demo`, versionName `1.0.0-demo.2`), is v2-signed with the Android Debug certificate, has no INTERNET permission, and packages only the local demo. It is **not a production-signed release**, and no physical-device/emulator install test was possible. Details: [APK-BUILD-AND-VERIFICATION.md](APK-BUILD-AND-VERIFICATION.md).
-
-## Status boundary
-
-The app does not implement real TOTP secret storage/sync, real login approval, Scan to Sign In, device binding or recovery, and mandatory 2FA is not enabled. See [RELEASE-READINESS.md](RELEASE-READINESS.md) before treating any part of this project as a production release.
+Real TOTP secret import/storage, real camera QR scanning and server-side sign-in approval, push requests, device binding/revocation/recovery, real activity and production release signing are not implemented. See [ownership and acceptance](OWNERSHIP-AND-ACCEPTANCE.md) and the [audit](PRODUCTION-DELIVERY-AUDIT-2026-12-26.md).

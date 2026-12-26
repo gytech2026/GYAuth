@@ -31,12 +31,6 @@ export function DemoProvider({ children, storage }: { children: ReactNode; stora
     saveDemoState(state, storage ?? globalThis.localStorage);
   }, [state, storage]);
 
-  // Keep overdue demo requests honest while the demo stays open.
-  useEffect(() => {
-    const timer = window.setInterval(() => dispatch({ type: 'TICK', now: Date.now() }), 5000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   const preferences = state.preferences;
   useEffect(() => {
     const root = document.documentElement;
@@ -55,7 +49,7 @@ export function DemoProvider({ children, storage }: { children: ReactNode; stora
     root.lang = preferences.language === 'zh-CN' ? 'zh-CN' : preferences.language === 'ms' ? 'ms' : 'en';
     root.dataset.reduceMotion = preferences.reduceMotion ? 'true' : 'false';
     root.dataset.textSize = preferences.textSize;
-    document.title = `${createTranslator(preferences.language)('app.name')} — ${createTranslator(preferences.language)('app.demo')}`;
+    document.title = `${createTranslator(preferences.language)('app.name')} — ${preferences.language === 'zh-CN' ? '预览版本' : preferences.language === 'ms' ? 'Binaan pratonton' : 'Preview build'}`;
   }, [preferences.language, preferences.reduceMotion, preferences.textSize]);
 
   const t = useMemo(() => createTranslator(preferences.language), [preferences.language]);

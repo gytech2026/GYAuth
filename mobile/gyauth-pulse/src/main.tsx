@@ -15,7 +15,7 @@ createRoot(document.getElementById('root')!).render(
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Offline shell registration is best-effort; the demo itself never needs a network.
+      // Offline shell registration is best-effort; this preview never needs a network.
     });
   });
 }

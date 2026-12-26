@@ -1,4 +1,4 @@
-package com.gytech.gyauth.pulse.demo;
+package com.gytech.gyauth.app;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

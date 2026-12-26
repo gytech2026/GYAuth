@@ -1,6 +1,6 @@
 {
-  "appId": "com.gytech.gyauth.pulse.demo",
-  "appName": "GYAuth Pulse Demo",
+  "appId": "com.gytech.gyauth.app",
+  "appName": "GYAuth Authentication App",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

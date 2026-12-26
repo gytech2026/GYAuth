@@ -2,6 +2,21 @@
 
 All notable changes to the GYAuth Pulse demo app are recorded here. This project remains a demo preview; see the release-readiness checklist for production gates.
 
+## [1.0.0-preview.1] — 2026-12-26
+
+### Changed
+
+- Formal product interface: product name **GYAuth Authentication App**, app id `com.gytech.gyauth.app`, versionCode 3.
+- Removed Demo lab, fictional accounts/requests/devices/activity, simulated success copy, Welcome demo flow and the whole simulated Scan to Sign In page/engine from the public app.
+- Authenticator account list is a reusable clean empty state; Add account is explicitly disabled/unavailable. Login requests, Activity, Devices, notifications and recovery clearly state not connected.
+- Settings keeps working theme, English/简体中文/Bahasa Melayu, reduce motion and large text; notification preferences are clearly unavailable with no simulated switches.
+- New preview storage namespace ignores legacy demo data; only local interface preferences persist.
+- Debug preview APK rebuilt as `GYAuth-Authentication-App-1.0.0-preview.1-debug.apk`; docs, screenshots, tests and release role/acceptance documentation refreshed.
+
+### Boundary
+
+- Real TOTP, Scan to Sign In, push/requests, linked devices, server activity and recovery remain unimplemented. Not production-ready; independent review, release signing and device acceptance still required.
+
 ## [1.0.0-demo.2] — 2026-12-26
 
 ### Added

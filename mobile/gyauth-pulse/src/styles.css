@@ -852,3 +852,29 @@ html[data-reduce-motion='true'] *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Formal preview interface — new shell only, no demo-specific visuals */
+.formal-page { gap: 1rem; }
+.formal-banner { display: flex; align-items: flex-start; gap: .65rem; padding: .8rem .85rem; border: 1px solid color-mix(in srgb, var(--warning, #b45309) 32%, var(--line)); border-radius: 16px; background: var(--surface-soft); }
+.formal-banner-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 11px; background: var(--brand-soft); color: var(--brand); }
+.formal-banner strong { display: block; font-size: .76rem; line-height: 1.4; font-weight: 650; }
+.formal-banner p { margin: .2rem 0 0; color: var(--muted); font-size: .69rem; line-height: 1.55; }
+.formal-section-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .2rem; }
+.formal-section-head h2 { margin: 0; }
+.formal-status-pill { display: inline-flex; align-self: flex-start; padding: .24rem .52rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--muted); font-size: .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.formal-empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; padding: .75rem .25rem .45rem; }
+.formal-empty-state .permission-icon { margin-bottom: .25rem; }
+.formal-empty-state h3 { margin: 0; font-size: .96rem; font-weight: 650; letter-spacing: -.015em; }
+.formal-empty-state p { margin: 0; max-width: 30rem; color: var(--muted); font-size: .74rem; line-height: 1.6; }
+.formal-disabled-button:disabled { opacity: .62; cursor: not-allowed; }
+.formal-hint { text-align: center; }
+.formal-unavailable-card { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+.formal-unavailable-card h2 { margin: .15rem 0 0; font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
+.formal-unavailable-card p { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.65; }
+.formal-unavailable-inline .section-note { margin: 0; line-height: 1.65; }
+.formal-help-card h2 { display: flex; align-items: center; gap: .45rem; }
+.formal-help-card p { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.65; }
+.formal-account-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.formal-page .back-button { align-self: flex-start; }
+.app-brand-words strong em { font-style: normal; font-weight: 500; }
+@media (max-width: 390px) { .app-brand-words strong { font-size: .72rem; } .formal-banner { padding: .7rem; } }

@@ -1,237 +1,264 @@
-import { useEffect, useState } from 'react';
-import { BrandMark } from './components/Brand';
-import { Icon, ServiceBadge } from './components/Icons';
+import { useState } from 'react';
+import { APP_VERSION, BrandMark, OFFICIAL_WEBSITE } from './components/Brand';
+import { Icon } from './components/Icons';
+import { LanguageSelect } from './components/LanguageSelect';
 import { Sheet } from './components/Sheet';
-import { getDemoService } from './catalog';
-import { pendingRequestCount, processedRequests } from './demoState';
-import { formatRelative } from './formatters';
-import type { TranslationKey } from './i18n';
-import { ActivityPage } from './pages/Activity';
-import { AuthenticatorPage } from './pages/Authenticator';
-import { DevicesPage } from './pages/Devices';
-import { HelpPage, type HelpSection } from './pages/Help';
-import { RequestsPage } from './pages/Requests';
-import { SettingsPage } from './pages/Settings';
-import { Welcome } from './pages/Welcome';
+import { formalText, type FormalKey } from './formalText';
+import type { ThemePreference, TextSizePreference } from './types';
 import { useDemo } from './state/DemoContext';
-import type { SignInRequest } from './types';
 
 type MainTab = 'auth' | 'requests' | 'activity' | 'settings';
-type Overlay =
-  | { name: 'devices'; selectedId: string | null }
-  | { name: 'help'; section: HelpSection; returnTo: 'devices' | 'settings' }
-  | null;
+type Panel = 'devices' | 'help' | 'privacy' | 'licenses' | null;
+type IconName = Parameters<typeof Icon>[0]['name'];
 
-const tabs: { id: MainTab; key: TranslationKey; icon: 'auth' | 'requests' | 'activity' | 'settings' }[] = [
-  { id: 'auth', key: 'nav.auth', icon: 'auth' },
-  { id: 'requests', key: 'nav.requests', icon: 'requests' },
-  { id: 'activity', key: 'nav.activity', icon: 'activity' },
-  { id: 'settings', key: 'nav.settings', icon: 'settings' },
+const tabs: { id: MainTab; key: FormalKey; icon: IconName }[] = [
+  { id: 'auth', key: 'authTitle', icon: 'auth' },
+  { id: 'requests', key: 'requestsTitle', icon: 'requests' },
+  { id: 'activity', key: 'activityTitle', icon: 'activity' },
+  { id: 'settings', key: 'settingsTitle', icon: 'settings' },
 ];
 
+const themes: { value: ThemePreference; key: FormalKey; icon: IconName }[] = [
+  { value: 'system', key: 'themeSystem', icon: 'monitor' },
+  { value: 'light', key: 'themeLight', icon: 'sun' },
+  { value: 'dark', key: 'themeDark', icon: 'moon' },
+];
+
+const textSizes: { value: TextSizePreference; key: FormalKey }[] = [
+  { value: 'normal', key: 'textSizeNormal' },
+  { value: 'large', key: 'textSizeLarge' },
+];
+
+function Toggle({ checked, label, onChange }: { checked: boolean; label: string; onChange: (value: boolean) => void }) {
+  return (
+    <button type="button" role="switch" aria-checked={checked} aria-label={label} className={`switch${checked ? ' is-on' : ''}`} onClick={() => onChange(!checked)}>
+      <span className="switch-thumb" />
+    </button>
+  );
+}
+
+/**
+ * Reusable product interface shell. It deliberately has no auth engine:
+ * unavailable services say so instead of showing sample accounts or simulated success.
+ */
 export default function App() {
-  const { state, dispatch, t, locale } = useDemo();
+  const { state, dispatch, language } = useDemo();
   const [tab, setTab] = useState<MainTab>('auth');
-  const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null);
-  const [overlay, setOverlay] = useState<Overlay>(null);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [welcomeSplash, setWelcomeSplash] = useState(!state.onboarded);
-  const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
-
-  useEffect(() => {
-    const onOnline = () => setOnline(true);
-    const onOffline = () => setOnline(false);
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
-    return () => { window.removeEventListener('online', onOnline); window.removeEventListener('offline', onOffline); };
-  }, []);
-
-  useEffect(() => {
-    if (!state.onboarded) {
-      setWelcomeSplash(true);
-      setOverlay(null);
-      setTab('auth');
-      setSelectedRequestId(null);
-      setNotificationsOpen(false);
-      const timer = window.setTimeout(() => setWelcomeSplash(false), state.preferences.reduceMotion ? 100 : 1150);
-      return () => window.clearTimeout(timer);
-    }
-    setWelcomeSplash(false);
-    return undefined;
-  }, [state.onboarded, state.preferences.reduceMotion]);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.querySelector<HTMLElement>('.app-main')?.scrollTo(0, 0);
-  }, [tab, overlay?.name, selectedRequestId]);
-
-  if (!state.onboarded) {
-    if (welcomeSplash) {
-      return (
-        <div className="splash-screen" role="status" aria-live="polite" aria-label={`${t('app.name')} · ${t('app.demo')}`}>
-          <div className="splash-glow" aria-hidden="true" />
-          <div className="splash-orb" aria-hidden="true">
-            <span className="splash-ring splash-ring-one" />
-            <span className="splash-ring splash-ring-two" />
-            <BrandMark size={112} />
-          </div>
-          <p className="splash-name">{t('app.name')}</p>
-          <p className="splash-tagline">{t('app.description')}</p>
-          <span className="demo-pill demo-pill-strong splash-demo">{t('app.demo')} · {t('settings.demoBuild')}</span>
-        </div>
-      );
-    }
-    if (overlay?.name === 'help') {
-      return (
-        <div className="welcome-help-shell">
-          <HelpPage section={overlay.section} onSectionChange={(section) => setOverlay({ name: 'help', section, returnTo: 'settings' })} onBack={() => setOverlay(null)} backLabel={t('help.backToWelcome')} />
-        </div>
-      );
-    }
-    return (
-      <Welcome
-        onStart={() => { dispatch({ type: 'START_DEMO' }); setTab('auth'); }}
-        onOpenGuide={(section) => setOverlay({ name: 'help', section, returnTo: 'settings' })}
-      />
-    );
-  }
-
-  const pendingCount = pendingRequestCount(state);
-  const offline = state.preferences.offline || !online;
-  const activeTab = overlay?.name === 'devices' || overlay?.name === 'help' ? 'settings' : tab;
-  const goTab = (next: MainTab) => {
-    setOverlay(null);
-    setNotificationsOpen(false);
-    setSelectedRequestId(null);
-    setTab(next);
-  };
-  const openRequestFromNotification = (request: SignInRequest) => {
-    setNotificationsOpen(false);
-    setOverlay(null);
-    setTab('requests');
-    setSelectedRequestId(request.id);
-  };
+  const [panel, setPanel] = useState<Panel>(null);
+  const ft = (key: FormalKey) => formalText[language][key];
+  const preferences = state.preferences;
+  const goTab = (next: MainTab) => { setPanel(null); setTab(next); };
+  const activeTab: MainTab = panel === 'devices' || panel === 'help' ? 'settings' : tab;
 
   return (
     <div className="pulse-viewport">
       <div className="pulse-app-shell">
         <header className="app-topbar">
-          <div className="app-brand" aria-label={`${t('app.name')} — ${t('app.demo')}`}>
+          <div className="app-brand" aria-label={`GYAuth Authentication App — ${ft('preview')}`}>
             <BrandMark size={35} />
-            <span className="app-brand-words"><strong>GYAuth <em>Pulse</em></strong></span>
-            <span className="demo-pill">{t('app.demo')}</span>
+            <span className="app-brand-words"><strong>GYAuth <em>Authentication App</em></strong></span>
+            <span className="demo-pill">{ft('preview')}</span>
           </div>
-          <button
-            type="button"
-            className="icon-button notification-button"
-            aria-label={`${t('app.notificationsAria')}${pendingCount > 0 ? ` · ${t('app.notificationsCount', { count: pendingCount })}` : ''}`}
-            onClick={() => setNotificationsOpen(true)}
-          >
-            <Icon name="bell" size={21} />
-            {pendingCount > 0 && <span className="notification-badge" aria-hidden="true">{pendingCount}</span>}
-          </button>
         </header>
 
-        {offline && (
-          <div className="offline-banner" role="status">
-            <Icon name="wifi-off" size={17} /> <span>{t('app.offlineBanner')}</span>
-          </div>
-        )}
-
         <main id="pulse-main" className="app-main" tabIndex={-1}>
-          {overlay?.name === 'help' ? (
-            <HelpPage
-              section={overlay.section}
-              onSectionChange={(section) => setOverlay({ name: 'help', section, returnTo: overlay.returnTo })}
-              onBack={() => setOverlay(overlay.returnTo === 'devices' ? { name: 'devices', selectedId: null } : null)}
-              backLabel={t('help.backToApp')}
-            />
-          ) : overlay?.name === 'devices' ? (
-            <DevicesPage
-              selectedId={overlay.selectedId}
-              onSelect={(id) => setOverlay({ name: 'devices', selectedId: id })}
-              onBack={() => { if (overlay.selectedId) setOverlay({ name: 'devices', selectedId: null }); else setOverlay(null); }}
-              onOpenHelp={(section) => setOverlay({ name: 'help', section, returnTo: 'devices' })}
-            />
-          ) : tab === 'auth' ? (
-            <AuthenticatorPage onOpenActivity={() => goTab('activity')} />
+          {panel === 'help' ? (
+            <HelpPanel ft={ft} onBack={() => setPanel(null)} />
+          ) : panel === 'devices' ? (
+            <DevicesPanel ft={ft} onBack={() => setPanel(null)} />
+          ) : tab === 'settings' ? (
+            <SettingsPanel ft={ft} onOpenDevices={() => setPanel('devices')} onOpenHelp={() => setPanel('help')} onOpenPrivacy={() => setPanel('privacy')} onOpenLicenses={() => setPanel('licenses')} />
           ) : tab === 'requests' ? (
-            <RequestsPage selectedId={selectedRequestId} onSelect={setSelectedRequestId} />
+            <UnavailablePage ft={ft} icon="requests" title={ft('requestsTitle')} body={ft('requestsBody')} />
           ) : tab === 'activity' ? (
-            <ActivityPage />
+            <UnavailablePage ft={ft} icon="activity" title={ft('activityTitle')} body={ft('activityBody')} />
           ) : (
-            <SettingsPage
-              onOpenDevices={() => setOverlay({ name: 'devices', selectedId: null })}
-              onOpenHelp={() => setOverlay({ name: 'help', section: 'setup', returnTo: 'settings' })}
-            />
+            <AuthenticatorHome ft={ft} />
           )}
         </main>
 
-        <nav className="bottom-nav" aria-label={t('nav.label')}>
+        <nav className="bottom-nav" aria-label="GYAuth Authentication App">
           {tabs.map((item) => {
             const active = activeTab === item.id;
             return (
-              <button
-                key={item.id}
-                type="button"
-                className={`bottom-nav-item${active ? ' is-active' : ''}`}
-                aria-current={active ? 'page' : undefined}
-                onClick={() => goTab(item.id)}
-              >
-                <span className="bottom-nav-icon">
-                  <Icon name={item.icon} size={23} />
-                  {item.id === 'requests' && pendingCount > 0 && <span className="nav-badge" aria-hidden="true">{pendingCount}</span>}
-                </span>
-                <span>{t(item.key)}</span>
+              <button key={item.id} type="button" className={`bottom-nav-item${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => goTab(item.id)}>
+                <span className="bottom-nav-icon"><Icon name={item.icon} size={23} /></span>
+                <span>{ft(item.key)}</span>
               </button>
             );
           })}
         </nav>
       </div>
 
-      {notificationsOpen && (
-        <NotificationsSheet
-          onClose={() => setNotificationsOpen(false)}
-          onOpenRequest={openRequestFromNotification}
-        />
+      {panel === 'privacy' && (
+        <Sheet title={ft('privacyTitle')} onClose={() => setPanel(null)}><p className="sheet-copy">{ft('privacyBody')}</p></Sheet>
+      )}
+      {panel === 'licenses' && (
+        <Sheet title={ft('licensesTitle')} onClose={() => setPanel(null)}><p className="sheet-copy">{ft('licensesBody')}</p></Sheet>
       )}
     </div>
   );
 }
 
-function NotificationsSheet({ onClose, onOpenRequest }: { onClose: () => void; onOpenRequest: (request: SignInRequest) => void }) {
-  const { state, t, locale } = useDemo();
-  const now = Date.now();
-  const pending = state.requests.filter((request) => request.status === 'pending').sort((a, b) => a.createdAt - b.createdAt);
-  const recent = processedRequests(state).slice(0, 2);
-  const items = [...pending, ...recent];
+function PreviewBanner({ ft }: { ft: (key: FormalKey) => string }) {
   return (
-    <Sheet title={t('notifications.title')} subtitle={t('notifications.subtitle')} onClose={onClose}>
-      {items.length === 0 ? (
-        <div className="empty-state compact-empty"><span className="empty-icon"><Icon name="bell" size={30} /></span><h2>{t('notifications.empty')}</h2></div>
-      ) : (
-        <div className="notification-list">
-          {items.map((request) => {
-            const service = getDemoService(request.serviceId);
-            const app = t(service.nameKey as TranslationKey);
-            const pendingItem = request.status === 'pending';
-            const titleKey: TranslationKey = pendingItem ? 'notifications.pendingTitle' : request.status === 'approved' ? 'notifications.approvedTitle' : 'notifications.expiredTitle';
-            const body = pendingItem
-              ? t('notifications.pendingBody', { app, account: request.accountLabel })
-              : request.status === 'approved'
-                ? t('notifications.approvedBody', { app, account: request.accountLabel })
-                : t('notifications.expiredBody', { app, account: request.accountLabel });
-            return (
-              <button type="button" className={`notification-card${pendingItem ? ' is-pending' : ''}`} key={request.id} onClick={() => onOpenRequest(request)}>
-                <span className="notification-icon"><ServiceBadge service={service} size="sm" /></span>
-                <span className="notification-copy"><strong>{t(titleKey)}</strong><span>{body}</span><small>{formatRelative(request.createdAt, locale, now)}</small></span>
-                {pendingItem && <span className="unread-dot" aria-hidden="true" />}
-                <Icon name="chevron-right" size={18} />
+    <section className="formal-banner" aria-label={ft('bannerTitle')}>
+      <span className="formal-banner-icon"><Icon name="lock" size={20} /></span>
+      <div><strong>{ft('bannerTitle')}</strong><p>{ft('bannerBody')}</p></div>
+    </section>
+  );
+}
+
+function AuthenticatorHome({ ft }: { ft: (key: FormalKey) => string }) {
+  const { state } = useDemo();
+  // The reusable account-list rendering exists for future reviewed providers.
+  // In this preview the list is always empty; no fictional accounts are seeded.
+  const accounts = state.accounts;
+  return (
+    <div className="page-stack formal-page">
+      <header className="page-heading page-heading-plain">
+        <div><p className="eyebrow">{ft('preview')} · GYAuth</p><h1>{ft('authTitle')}</h1><p>{ft('authSubtitle')}</p></div>
+      </header>
+      <PreviewBanner ft={ft} />
+      <section className="settings-card formal-accounts" aria-labelledby="formal-accounts-title">
+        <div className="formal-section-head"><h2 id="formal-accounts-title">{ft('accountsLabel')}</h2><span className="formal-status-pill">{ft('notConnected')}</span></div>
+        {accounts.length === 0 ? (
+          <div className="formal-empty-state">
+            <span className="permission-icon"><Icon name="auth" size={32} /></span>
+            <h3>{ft('authEmptyTitle')}</h3>
+            <p>{ft('authEmptyBody')}</p>
+          </div>
+        ) : (
+          <ul className="formal-account-list">{accounts.map((account) => <li key={account.id}><span>{account.label}</span></li>)}</ul>
+        )}
+        <button type="button" className="button button-secondary button-large button-full formal-disabled-button" disabled aria-disabled="true">
+          <Icon name="plus" size={18} /> {ft('addUnavailable')}
+        </button>
+        <p className="field-hint formal-hint">{ft('addUnavailableHint')}</p>
+      </section>
+    </div>
+  );
+}
+
+function UnavailablePage({ ft, icon, title, body }: { ft: (key: FormalKey) => string; icon: IconName; title: string; body: string }) {
+  return (
+    <div className="page-stack formal-page">
+      <header className="page-heading page-heading-plain"><div><p className="eyebrow">{ft('preview')} · GYAuth</p><h1>{title}</h1></div></header>
+      <PreviewBanner ft={ft} />
+      <section className="settings-card formal-unavailable-card" aria-live="polite">
+        <span className="permission-icon is-error"><Icon name={icon} size={31} /></span>
+        <span className="formal-status-pill">{ft('unavailable')}</span>
+        <h2>{ft('notConnected')}</h2>
+        <p>{body}</p>
+      </section>
+    </div>
+  );
+}
+
+function SettingsPanel({ ft, onOpenDevices, onOpenHelp, onOpenPrivacy, onOpenLicenses }: {
+  ft: (key: FormalKey) => string; onOpenDevices: () => void; onOpenHelp: () => void; onOpenPrivacy: () => void; onOpenLicenses: () => void;
+}) {
+  const { state, dispatch } = useDemo();
+  const preferences = state.preferences;
+  return (
+    <div className="page-stack settings-page formal-page">
+      <header className="page-heading page-heading-plain"><div><p className="eyebrow">{ft('preview')} · GYAuth</p><h1>{ft('settingsTitle')}</h1><p>{ft('settingsSubtitle')}</p></div></header>
+
+      <section className="settings-card" aria-labelledby="formal-appearance">
+        <h2 id="formal-appearance"><span className="section-icon"><Icon name="sun" size={18} /></span>{ft('appearance')}</h2>
+        <div className="setting-block">
+          <span className="field-label" id="formal-theme-label">{ft('theme')}</span>
+          <div className="option-grid option-grid-3" role="group" aria-labelledby="formal-theme-label">
+            {themes.map((theme) => (
+              <button key={theme.value} type="button" className={`option-button${preferences.theme === theme.value ? ' is-active' : ''}`} aria-pressed={preferences.theme === theme.value} onClick={() => dispatch({ type: 'SET_THEME', theme: theme.value })}>
+                <Icon name={theme.icon} size={20} /> {ft(theme.key)}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      )}
-    </Sheet>
+        <div className="setting-block">
+          <LanguageSelect label={ft('language')} />
+          <p className="field-hint">{ft('languageHint')}</p>
+        </div>
+      </section>
+
+      <section className="settings-card" aria-labelledby="formal-accessibility">
+        <h2 id="formal-accessibility"><span className="section-icon"><Icon name="eye" size={18} /></span>{ft('accessibility')}</h2>
+        <div className="setting-row">
+          <div><strong>{ft('reduceMotion')}</strong><p>{ft('reduceMotionHint')}</p></div>
+          <Toggle checked={preferences.reduceMotion} label={ft('reduceMotion')} onChange={(value) => dispatch({ type: 'SET_REDUCE_MOTION', value })} />
+        </div>
+        <div className="setting-block">
+          <span className="field-label" id="formal-text-size">{ft('textSize')}</span>
+          <div className="segmented-control" role="group" aria-labelledby="formal-text-size">
+            {textSizes.map((size) => (
+              <button key={size.value} type="button" className={preferences.textSize === size.value ? 'is-active' : ''} aria-pressed={preferences.textSize === size.value} onClick={() => dispatch({ type: 'SET_TEXT_SIZE', textSize: size.value })}>{ft(size.key)}</button>
+            ))}
+          </div>
+          <p className="field-hint">{ft('textSizeHint')}</p>
+        </div>
+      </section>
+
+      <section className="settings-card formal-unavailable-inline" aria-labelledby="formal-notifications">
+        <h2 id="formal-notifications"><span className="section-icon"><Icon name="bell" size={18} /></span>{ft('notificationsTitle')}</h2>
+        <p className="section-note"><strong>{ft('unavailable')}:</strong> {ft('notificationsBody')}</p>
+      </section>
+
+      <section className="settings-card settings-links" aria-label={ft('moreTitle')}>
+        <button type="button" className="settings-link-row" onClick={onOpenDevices}>
+          <span className="section-icon"><Icon name="tablet" size={19} /></span>
+          <span className="settings-link-copy"><strong>{ft('devicesTitle')}</strong><small>{ft('devicesLinkDesc')}</small></span><Icon name="chevron-right" size={19} />
+        </button>
+        <button type="button" className="settings-link-row" onClick={onOpenHelp}>
+          <span className="section-icon"><Icon name="help" size={19} /></span>
+          <span className="settings-link-copy"><strong>{ft('helpLink')}</strong><small>{ft('helpLinkDesc')}</small></span><Icon name="chevron-right" size={19} />
+        </button>
+      </section>
+
+      <section className="settings-card settings-about" aria-label={ft('helpTitle')}>
+        <button type="button" className="settings-link-row" onClick={onOpenPrivacy}><span className="section-icon"><Icon name="shield" size={19} /></span><span className="settings-link-copy"><strong>{ft('privacy')}</strong></span><Icon name="chevron-right" size={19} /></button>
+        <button type="button" className="settings-link-row" onClick={onOpenLicenses}><span className="section-icon"><Icon name="info" size={19} /></span><span className="settings-link-copy"><strong>{ft('licenses')}</strong></span><Icon name="chevron-right" size={19} /></button>
+        <div className="about-meta"><span>{ft('versionLabel')} <strong>{APP_VERSION}</strong></span><span className="demo-pill">{ft('preview')}</span></div>
+        <p className="about-build">{ft('buildLabel')}</p>
+      </section>
+    </div>
+  );
+}
+
+function DevicesPanel({ ft, onBack }: { ft: (key: FormalKey) => string; onBack: () => void }) {
+  return (
+    <div className="page-stack formal-page">
+      <button type="button" className="back-button" onClick={onBack}><Icon name="chevron-left" size={19} /> {ft('back')}</button>
+      <header className="page-heading page-heading-plain"><div><p className="eyebrow">{ft('preview')} · GYAuth</p><h1>{ft('devicesTitle')}</h1></div></header>
+      <section className="settings-card formal-unavailable-card">
+        <span className="permission-icon is-error"><Icon name="tablet" size={31} /></span>
+        <span className="formal-status-pill">{ft('notConnected')}</span>
+        <h2>{ft('recoveryTitle')}</h2>
+        <p>{ft('devicesBody')}</p>
+        <p>{ft('recoveryBody')}</p>
+      </section>
+    </div>
+  );
+}
+
+function HelpPanel({ ft, onBack }: { ft: (key: FormalKey) => string; onBack: () => void }) {
+  return (
+    <div className="page-stack formal-page">
+      <button type="button" className="back-button" onClick={onBack}><Icon name="chevron-left" size={19} /> {ft('back')}</button>
+      <header className="page-heading page-heading-plain"><div><p className="eyebrow">{ft('preview')} · GYAuth</p><h1>{ft('helpTitle')}</h1><p>{ft('helpSubtitle')}</p></div></header>
+      <section className="settings-card formal-help-card">
+        <h2><span className="section-icon"><Icon name="info" size={18} /></span>{ft('setupTitle')}</h2>
+        <p>{ft('setupBody')}</p>
+      </section>
+      <section className="settings-card formal-help-card">
+        <h2><span className="section-icon"><Icon name="shield" size={18} /></span>{ft('otherTitle')}</h2>
+        <p>{ft('otherBody')}</p>
+      </section>
+      <section className="settings-card formal-help-card">
+        <h2><span className="section-icon"><Icon name="alert" size={18} /></span>{ft('statusTitle')}</h2>
+        <p>{ft('statusBody')}</p>
+      </section>
+      <a className="button button-secondary button-large button-full" href={OFFICIAL_WEBSITE} target="_blank" rel="noopener noreferrer"><Icon name="external" size={18} /> {ft('officialWebsite')}</a>
+    </div>
   );
 }
