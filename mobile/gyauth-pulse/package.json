@@ -1,7 +1,7 @@
 {
   "name": "gyauth-authentication-app",
   "private": true,
-  "version": "1.0.0-preview.1",
+  "version": "1.0.0-preview.2",
   "type": "module",
   "description": "GYAuth Authentication App — reusable product interface preview; authentication services are not connected.",
   "scripts": {

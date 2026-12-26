@@ -878,3 +878,8 @@ html[data-reduce-motion='true'] *::after {
 .formal-page .back-button { align-self: flex-start; }
 .app-brand-words strong em { font-style: normal; font-weight: 500; }
 @media (max-width: 390px) { .app-brand-words strong { font-size: .72rem; } .formal-banner { padding: .7rem; } }
+
+.totp-code { font-size: 2.2rem; font-weight: 700; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.totp-card { display: flex; flex-direction: column; gap: .55rem; }
+.totp-meta { display: flex; flex-direction: column; gap: .3rem; color: var(--muted); font-size: .72rem; }
+.totp-input { width: 100%; resize: vertical; }

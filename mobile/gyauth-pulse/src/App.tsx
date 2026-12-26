@@ -6,6 +6,7 @@ import { Sheet } from './components/Sheet';
 import { formalText, type FormalKey } from './formalText';
 import type { ThemePreference, TextSizePreference } from './types';
 import { useDemo } from './state/DemoContext';
+import { TotpPanel } from './ui/TotpPanel';
 
 type MainTab = 'auth' | 'requests' | 'activity' | 'settings';
 type Panel = 'devices' | 'help' | 'privacy' | 'licenses' | null;
@@ -111,15 +112,18 @@ function PreviewBanner({ ft }: { ft: (key: FormalKey) => string }) {
 
 function AuthenticatorHome({ ft }: { ft: (key: FormalKey) => string }) {
   const { state } = useDemo();
+  const [showTotp, setShowTotp] = useState(false);
   // The reusable account-list rendering exists for future reviewed providers.
   // In this preview the list is always empty; no fictional accounts are seeded.
   const accounts = state.accounts;
+  if (showTotp) return <TotpPanel onBack={() => setShowTotp(false)} />;
   return (
     <div className="page-stack formal-page">
       <header className="page-heading page-heading-plain">
         <div><p className="eyebrow">{ft('preview')} · GYAuth</p><h1>{ft('authTitle')}</h1><p>{ft('authSubtitle')}</p></div>
       </header>
       <PreviewBanner ft={ft} />
+      <button type="button" className="button button-primary button-large button-full" onClick={() => setShowTotp(true)}><Icon name="auth" size={19} /> Open TOTP authenticator</button>
       <section className="settings-card formal-accounts" aria-labelledby="formal-accounts-title">
         <div className="formal-section-head"><h2 id="formal-accounts-title">{ft('accountsLabel')}</h2><span className="formal-status-pill">{ft('notConnected')}</span></div>
         {accounts.length === 0 ? (

@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.0-preview.1';
+export const APP_VERSION = '1.0.0-preview.2';
 export const OFFICIAL_WEBSITE = 'https://gyauth.great-site.net';
 export const OFFICIAL_SECURITY_URL = 'https://gyauth.great-site.net/account/security';
 
